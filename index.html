@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" >
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Happy Birthday, Hima Sindhuja!</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Playfair Display & Satoshi fonts from Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Satoshi:wght@400;600&display=swap" rel="stylesheet" />
+<!-- Three.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+<!-- GSAP Core CDN -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+<!-- canvas-confetti CDN -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+  /* Reset & base */
+  body, html {
+    margin: 0; padding: 0; height: 100%; overflow-x: hidden; background: #0c0a09;
+    font-family: 'Satoshi', sans-serif;
+    color: #e6e6e7;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  }
+  /* Aurora background container */
+  #aurora-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    z-index: -10;
+    background: #0c0a09;
+    overflow: hidden;
+  }
+  /* Aurora - glowing radial gradients breathing animation */
+  .aurora-gradient {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.3;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+  /* Aurora distinct colors */
+  #aurora1 {
+    width: 40vw;
+    height: 40vw;
+    top: 10vh;
+    left: 15vw;
+    background: radial-gradient(circle, hsla(333,70%,55%,0.4), transparent 70%);
+    animation-name: auraPulse;
+    animation-duration: 18s;
+    animation-delay: 0s;
+  }
+  #aurora2 {
+    width: 35vw;
+    height: 35vw;
+    top: 50vh;
+    left: 55vw;
+    background: radial-gradient(circle, hsla(282,82%,54%,0.3), transparent 70%);
+    animation-name: auraPulse;
+    animation-duration: 20s;
+    animation-delay: 4s;
+  }
+  #aurora3 {
+    width: 50vw;
+    height: 50vw;
+    top: 25vh;
+    left: 40vw;
+    background: radial-gradient(circle, hsla(210,89%,60%,0.3), transparent 70%);
+    animation-name: auraPulse;
+    animation-duration: 22s;
+    animation-delay: 2s;
+  }
+  #aurora4 {
+    width: 30vw;
+    height: 30vw;
+    top: 65vh;
+    left: 20vw;
+    background: radial-gradient(circle, hsla(35,90%,60%,0.3), transparent 70%);
+    animation-name: auraPulse;
+    animation-duration: 24s;
+    animation-delay: 6s;
+  }
+  @keyframes auraPulse {
+    0%, 100% {
+      transform: scale(1) translateY(0);
+      opacity: 0.3;
+    }
+    50% {
+      transform: scale(1.05) translateY(10px);
+      opacity: 0.5;
+    }
+  }
+
+  /* Glassmorphism card style */
+  .glass-card {
+    background: rgba(20, 18, 17, 0.45);
+    border: 1px solid rgba(255 255 255 / 0.12);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 8px 25px rgba(255 255 255 / 0.07);
+    border-radius: 1rem;
+    padding: 2rem 2.5rem;
+    max-width: 700px;
+    margin: 1.5rem auto;
+    color: #eee;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  /* Headings with Playfair Display & gradient text */
+  h1, h2 {
+    font-family: 'Playfair Display', serif;
+    background: linear-gradient(90deg, #ffa0c5 0%, #ffe8f0 40%, #ff95b0 60%, #fff5fa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  h2 {
+    font-size: 1.9rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+  }
+
+  /* Paragraph body text with Satoshi font and soft light gray */
+  p {
+    font-family: 'Satoshi', sans-serif;
+    color: #d9d8dc;
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
+
+  /* Buttons with pink-red gradient, pill shape and glow */
+  button {
+    font-family: 'Satoshi', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: white;
+    padding: 0.65rem 2.4rem;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #ff2975, #ff0066);
+    box-shadow: 0 0 8px #ff409a99, 0 0 18px #ff2975cc;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    align-self: flex-start;
+  }
+  button:hover:not(:disabled) {
+    transform: scale(1.05) translateY(-3px);
+    box-shadow: 0 0 12px #ff409aee, 0 0 28px #ff2975ff;
+  }
+  button:active:not(:disabled) {
+    transform: scale(0.98) translateY(1px);
+    box-shadow: 0 0 6px #ff409aaa, 0 0 15px #ff2975bb;
+  }
+  button:disabled {
+    opacity: 0.6;
+    cursor: default;
+    box-shadow: none;
+    transform: none;
+  }
+
+  /* Progress bar container */
+  #progress-container {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 320px;
+    max-width: 85vw;
+    height: 6px;
+    background: rgba(255 255 255 / 0.12);
+    border-radius: 9999px;
+    backdrop-filter: blur(10px);
+    z-index: 100;
+  }
+  #progress-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #ff2975, #ff0066);
+    transition: width 0.6s ease;
+  }
+
+  /* Step container and animation */
+  #steps {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1rem 1.25rem 3rem;
+  }
+  .step-card {
+    opacity: 0;
+    scale: 0.95;
+    height: auto;
+    pointer-events: none;
+  }
+  .step-card.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Icon styles */
+  .icon-large {
+    font-size: 5rem;
+    line-height: 1;
+    align-self: center;
+    filter: drop-shadow(0 0 8px #ff2975aa);
+    user-select: none;
+  }
+  .pulsating-heart {
+    animation: pulseGlow 2.5s ease-in-out infinite;
+  }
+  @keyframes pulseGlow {
+    0%, 100% { filter: drop-shadow(0 0 10px #ff4a6d); transform: scale(1); }
+    50% { filter: drop-shadow(0 0 20px #ff4a8d); transform: scale(1.1); }
+  }
+
+  /* Bento grid layout for Step 3 */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto auto;
+    gap: 1rem;
+  }
+  .bento-card {
+    background: rgba(255 255 255 / 0.08);
+    border-radius: 1rem;
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 0 15px rgba(255 255 255 / 0.07);
+  }
+  .bento-card.large {
+    grid-column: span 2;
+  }
+  .bento-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.4rem;
+    background: linear-gradient(90deg, #ffa0c5 0%, #ffe8f0 40%, #ff95b0 60%, #fff5fa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  /* Qualities list below bento grid */
+  .qualities-list {
+    margin-top: 1.5rem;
+    font-size: 1rem;
+    color: #f4c2d7;
+    list-style-type: disc;
+    padding-left: 1.25rem;
+    max-width: 700px;
+  }
+
+  /* Polaroid style for Step 4 */
+  .polaroid-container {
+    perspective: 700px;
+    max-width: 320px;
+    margin: 0 auto 1rem;
+  }
+  .polaroid {
+    background: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+    transform-style: preserve-3d;
+    will-change: transform;
+    cursor: grab;
+    user-select: none;
+  }
+  .polaroid img {
+    display: block;
+    width: 100%;
+    border-radius: 0.4rem 0.4rem 0 0;
+  }
+  .caption {
+    padding: 0.75rem 1rem;
+    font-family: 'Satoshi', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    text-align: center;
+    color: #333;
+    background: #fcfcfc;
+    border-radius: 0 0 0.5rem 0.5rem;
+  }
+
+  /* Quote style in step 5 */
+  #quote-before-celebrate {
+    font-style: italic;
+    color: #ff9ec8;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    max-width: 700px;
+  }
+
+  /* Puzzle container */
+  #puzzle-container {
+    margin: 1rem 0 1.5rem;
+    max-width: 700px;
+    display:flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  #puzzle-container label {
+    font-weight: 600;
+  }
+  #puzzle-answer {
+    font-family: 'Satoshi', sans-serif;
+    font-size: 1.1rem;
+    padding: 0.55rem 1rem;
+    border-radius: 0.5rem;
+    border: none;
+    outline: none;
+  }
+  #puzzle-feedback {
+    color: #ff839a;
+    font-size: 0.95rem;
+    height: 1.3rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    h1 { font-size: 2.4rem; }
+    h2 { font-size: 1.5rem; }
+    .icon-large { font-size: 4rem; }
+    .glass-card {
+      margin: 1rem auto;
+      padding: 1.5rem 1.75rem;
+    }
+    #progress-container {
+      width: 90vw;
+      max-width: none;
+    }
+    .bento-grid {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: auto auto auto;
+    }
+    .bento-card.large {
+      grid-column: span 2;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="aurora-bg">
+  <div id="aurora1" class="aurora-gradient"></div>
+  <div id="aurora2" class="aurora-gradient"></div>
+  <div id="aurora3" class="aurora-gradient"></div>
+  <div id="aurora4" class="aurora-gradient"></div>
+</div>
+
+<canvas id="heartsCanvas" style="position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:-5;"></canvas>
+
+<div id="progress-container" aria-label="Progress bar">
+  <div id="progress-bar"></div>
+</div>
+
+<main id="steps" role="main" aria-live="polite" aria-atomic="true">
+
+  <!-- Step 1 -->
+  <article class="glass-card step-card active" id="step-1" role="region" aria-labelledby="step1-title" tabindex="0">
+    <div class="icon-large pulsating-heart" aria-hidden="true">❤️</div>
+    <h1 id="step1-title">Hey Beautiful,</h1>
+    <h2 style="text-align:center; background: linear-gradient(90deg, #ff9ec8 0%, #ffd1e8 80%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Hima Sindhuja</h2>
+    <p>I built a little world for you, just to bring a smile to your face on your special day.</p>
+    <button id="btn-step-1" aria-controls="step-2">Let's Begin</button>
+  </article>
+
+  <!-- Step 2 -->
+  <article class="glass-card step-card" id="step-2" role="region" aria-labelledby="step2-title" tabindex="0">
+    <div class="icon-large" aria-hidden="true">🎉</div>
+    <h1 id="step2-title">Happy Birthday!</h1>
+    <p>Another year of you making the world brighter. Your existence is a gift, and I'm so lucky to witness it.</p>
+    <button id="btn-step-2" aria-controls="step-3">There's more...</button>
+  </article>
+
+  <!-- Step 3 -->
+  <article class="glass-card step-card" id="step-3" role="region" aria-labelledby="step3-title" tabindex="0">
+    <h2 id="step3-title">A Few Things I Adore About You</h2>
+    <div class="bento-grid" role="list">
+      <section class="bento-card large" role="listitem">
+        <h3>✨ Your Unmatched Kindness</h3>
+        <p>The genuine warmth you show to everyone is something truly rare and beautiful.</p>
+      </section>
+      <section class="bento-card" role="listitem">
+        <h3>😊 That Smile</h3>
+        <p>It's a work of art.</p>
+      </section>
+      <section class="bento-card large" role="listitem">
+        <h3>🌟 Your Radiant Spirit</h3>
+        <p>Your passion for life is infectious. Being around you makes everything feel more exciting and possible.</p>
+      </section>
+    </div>
+    <!-- Added: July born qualities -->
+    <ul class="qualities-list" aria-label="Qualities of July born">
+      <li>Warm-hearted and deeply intuitive</li>
+      <li>Protective and empathetic friend</li>
+      <li>Imaginative with a strong sense of loyalty</li>
+      <li>Natural caretaker with emotional strength</li>
+      <li>Passionate and determined in everything you do</li>
+    </ul>
+    <button id="btn-step-3" aria-controls="step-4">Remember this?</button>
+  </article>
+
+  <!-- Step 4 -->
+  <article class="glass-card step-card" id="step-4" role="region" aria-labelledby="step4-title" tabindex="0">
+    <h2 id="step4-title">That One Time...</h2>
+    <div class="polaroid-container" aria-label="Favorite memory polaroid">
+      <figure class="polaroid">
+        <img src="https://i.ibb.co/6Z6XgCg/crush.webp" alt="Favorite memory photo" />
+        <figcaption class="caption">Our favorite memory.</figcaption>
+      </figure>
+    </div>
+    <p>Every moment with you feels like a scene from a movie I'd watch on repeat.</p>
+    <button id="btn-step-4" aria-controls="step-5">One last thing...</button>
+  </article>
+
+  <!-- Step 5 -->
+  <article class="glass-card step-card" id="step-5" role="region" aria-labelledby="step5-title" tabindex="0">
+    <div class="icon-large" aria-hidden="true">🎂</div>
+    <h1 id="step5-title">My Wish For You</h1>
+    <p>May the next year bring you all the love, success, and pure happiness you so rightfully deserve. May your dreams soar higher than ever.</p>
+
+    <!-- New quote before Celebrate button -->
+    <p id="quote-before-celebrate" aria-live="polite">
+      I may not be near, but you can escape from celebrating your birthday alone.
+    </p>
+
+    <!-- Simple puzzle -->
+    <div id="puzzle-container" aria-label="Solve this puzzle before celebrating">
+      <label for="puzzle-answer">Puzzle: What number am I? <br/>
+        "I am a lucky number in July — half a dozen plus one."</label>
+      <input id="puzzle-answer" type="text" aria-describedby="puzzle-feedback" autocomplete="off" />
+      <div id="puzzle-feedback" aria-live="assertive" aria-atomic="true"></div>
+    </div>
+
+    <div id="final-message" class="mt-4 text-center text-3xl font-semibold text-pink-300 opacity-0" aria-live="polite" aria-atomic="true"></div>
+    <button id="btn-step-5" aria-label="Celebrate" disabled>Celebrate!</button>
+  </article>
+</main>
+
+<script>
+  // Three.js hearts and Aurora set up (same as before)
+  (() => {
+    const canvas = document.getElementById('heartsCanvas');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 1000);
+    camera.position.z = 25;
+
+    const renderer = new THREE.WebGLRenderer({canvas, alpha: true, antialias: true});
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0x0c0a09, 0);
+
+    function createHeartShape() {
+      const x = 0, y = 0;
+      const heartShape = new THREE.Shape();
+      heartShape.moveTo(x, y + 5);
+      heartShape.bezierCurveTo(x, y + 5, x - 5, y + 5, x - 5, y);
+      heartShape.bezierCurveTo(x - 5, y - 3, x - 2, y - 7, x, y - 9);
+      heartShape.bezierCurveTo(x + 2, y -7, x + 5, y - 3, x +5, y);
+      heartShape.bezierCurveTo(x +5, y + 5, x, y + 5, x, y + 5);
+      return heartShape;
+    }
+
+    const hearts = [];
+    const heartCount = 23;
+    const heartGeometry = new THREE.ExtrudeGeometry(createHeartShape(), {depth: 0.8, bevelEnabled: true, bevelThickness: 0.5, bevelSize: 0.5, bevelSegments: 3});
+    heartGeometry.computeVertexNormals();
+
+    const light = new THREE.DirectionalLight(0xff6699, 0.8);
+    light.position.set(1, 2, 3);
+    scene.add(light);
+    const ambientLight = new THREE.AmbientLight(0x551122, 0.6);
+    scene.add(ambientLight);
+
+    for (let i=0; i<heartCount; i++) {
+      const scale = Math.random() * 0.75 + 0.4;
+      const material = new THREE.MeshPhongMaterial({
+        color: new THREE.Color(`hsl(330, ${70 + Math.random()*30}%, ${40 + Math.random()*25}%)`),
+        shininess: 80,
+        specular: 0xffccee
+      });
+      const mesh = new THREE.Mesh(heartGeometry, material);
+      mesh.scale.set(scale, scale, scale);
+      mesh.position.set((Math.random()-0.5)*40, (Math.random()-0.4)*15, (Math.random()-0.5)*30);
+      mesh.rotation.set(
+        Math.random()*Math.PI*2,
+        Math.random()*Math.PI*2,
+        Math.random()*Math.PI*2
+      );
+      mesh.userData = {
+        baseY: mesh.position.y,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.002 + Math.random()*0.002,
+        driftX: (Math.random()-0.5)*0.001,
+        driftZ: (Math.random()-0.5)*0.001
+      };
+      scene.add(mesh);
+      hearts.push(mesh);
+    }
+
+    window.addEventListener('resize', () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      renderer.setSize(w, h);
+      camera.aspect = w/h;
+      camera.updateProjectionMatrix();
+    });
+
+    let isFinalAnimation = false;
+    let finalStartTime = 0;
+
+    function animate(time=0) {
+      requestAnimationFrame(animate);
+      if (!isFinalAnimation) {
+        hearts.forEach(h => {
+          h.rotation.x += 0.0015;
+          h.rotation.y += 0.0017;
+          h.position.y = h.userData.baseY + Math.sin(time * 0.001 + h.userData.phase) * 0.3;
+          h.position.x += h.userData.driftX;
+          h.position.z += h.userData.driftZ;
+        });
+      } else {
+        const elapsed = (time - finalStartTime);
+        hearts.forEach((h,i) => {
+          h.rotation.x += 0.02 + i*0.002;
+          h.rotation.y += 0.025 + i*0.003;
+          h.position.x += Math.sin(elapsed*0.006 + i) * 0.02;
+          h.position.y += 0.04 + i*0.003;
+          h.position.z += Math.cos(elapsed*0.005 + i) * 0.01;
+          h.material.opacity = THREE.MathUtils.clamp(1 - elapsed/5000, 0, 1);
+          h.material.transparent = true;
+        });
+        if (elapsed > 5000) {
+          hearts.forEach(h => scene.remove(h));
+          hearts.length = 0;
+          isFinalAnimation = false;
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.startHeartFinalAnimation = () => {
+      isFinalAnimation = true;
+      finalStartTime = performance.now();
+    };
+  })();
+
+  // Step navigation & animations
+  (() => {
+    const steps = Array.from(document.querySelectorAll('.step-card'));
+    const progressBar = document.getElementById('progress-bar');
+    
+    let currentStep = 0;
+    const totalSteps = steps.length;
+
+    steps.forEach((step, i) => {
+      if (i === 0) {
+        step.classList.add('active');
+        gsap.set(step, {opacity:1, scale:1,y:0});
+      } else {
+        gsap.set(step, {opacity:0, scale:0.95,y:30});
+      }
+    });
+
+    function animateStepIn(stepEl) {
+      gsap.to(stepEl, {opacity:1, scale:1, y:0, duration: 0.7, ease: "power3.out"});
+      gsap.fromTo(stepEl.querySelectorAll('h1, h2, p, button, .icon-large, .bento-card, .polaroid-container, #final-message, .qualities-list'), 
+        {opacity:0, y:15},
+        {opacity:1, y:0, duration: 0.6, stagger: 0.12, delay: 0.3, ease: "power2.out"});
+    }
+
+    function animateStepOut(stepEl) {
+      return gsap.to(stepEl, {opacity:0, scale:0.95, y:30, duration: 0.5, ease:"power2.in"});
+    }
+
+    function updateProgressBar(stepIndex) {
+      const percent = ((stepIndex+1)/totalSteps)*100;
+      progressBar.style.width = percent + '%';
+    }
+
+    updateProgressBar(currentStep);
+
+    async function goToStep(nextIndex) {
+      if(nextIndex < 0 || nextIndex >= totalSteps || nextIndex === currentStep) return;
+      const prevStep = steps[currentStep];
+      const nextStep = steps[nextIndex];
+
+      nextStep.classList.add('active');
+      gsap.set(nextStep, {opacity:0, scale:0.95, y:30});
+      await animateStepOut(prevStep);
+      prevStep.classList.remove('active');
+      animateStepIn(nextStep);
+      updateProgressBar(nextIndex);
+      nextStep.focus();
+      currentStep = nextIndex;
+    }
+
+    document.getElementById('btn-step-1').addEventListener('click', () => goToStep(1));
+    document.getElementById('btn-step-2').addEventListener('click', () => goToStep(2));
+    document.getElementById('btn-step-3').addEventListener('click', () => goToStep(3));
+    document.getElementById('btn-step-4').addEventListener('click', () => goToStep(4));
+
+    const celebrateBtn = document.getElementById('btn-step-5');
+    const finalMessageEl = document.getElementById('final-message');
+
+    // Puzzle logic
+    const puzzleInput = document.getElementById('puzzle-answer');
+    const puzzleFeedback = document.getElementById('puzzle-feedback');
+
+    // The puzzle answer: "7" (for July = 7th month)
+    puzzleInput.addEventListener('input', () => {
+      const val = puzzleInput.value.trim();
+      if (val === '7' || val.toLowerCase() === 'seven') {
+        puzzleFeedback.textContent = 'Correct! You can now celebrate 🎉';
+        celebrateBtn.disabled = false;
+      } else {
+        puzzleFeedback.textContent = val.length === 0 ? '' : 'Try again...';
+        celebrateBtn.disabled = true;
+      }
+    });
+
+    celebrateBtn.addEventListener('click', () => {
+      celebrateBtn.disabled = true;
+      gsap.to(celebrateBtn, {opacity: 0, duration: 0.8, ease: "power2.out"});
+
+      gsap.to(finalMessageEl, {opacity: 1, y: -15, duration: 1.2, ease: "power3.out", textContent: "Happy Birthday, my girl bestie! ❤️", delay: 0.6, onStart: () => {
+        finalMessageEl.textContent = '';
+      }, onUpdate: function () {
+        if (finalMessageEl.textContent === '') finalMessageEl.textContent = "Happy Birthday, my girl bestie! ❤️";
+      }});
+
+      startConfettiSequence();
+      window.startHeartFinalAnimation();
+    });
+
+    function startConfettiSequence(){
+      const duration = 5000;
+      const animationEnd = Date.now() + duration;
+
+      function burst(xOrigin){
+        confetti({
+          startVelocity: 50,
+          spread: 180,
+          ticks: 60,
+          particleCount: 40,
+          origin: { x: xOrigin, y: 1 },
+          colors: ['#ff2975', '#ff4a8d', '#ffccee', '#ffb4c6', '#ff0066']
+        });
+      }
+      burst(0.1);
+      burst(0.9);
+
+      (function frame(){
+        const timeLeft = animationEnd - Date.now();
+        if(timeLeft <= 0) return;
+
+        confetti({
+          particleCount: 3,
+          origin: { x: Math.random(), y: 0 },
+          colors: ['#ff2975', '#ff4a8d', '#ffccee', '#ffb4c6', '#ff0066'],
+          scalar: 0.6,
+          ticks: 150,
+          drift: 0.15
+        });
+
+        const emojis = ['❤️', '💖', '✨'];
+        const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+        confetti({
+          particleCount: 1,
+          origin: {x: Math.random(), y: 0},
+          shapes: ['text'],
+          shapeOptions: {
+            text: emoji,
+            font: 'bold 28px sans-serif',
+            color: '#ff4a8d'
+          },
+          scalar: 0.8,
+          ticks: 150,
+          drift: 0.1,
+          gravity: 0.01,
+          startVelocity: 7
+        });
+
+        requestAnimationFrame(frame);
+      })();
+    }
+
+    // Polaroid tilt interaction
+    (() => {
+      const polaroid = document.querySelector('.polaroid');
+      const container = document.querySelector('.polaroid-container');
+      if (!polaroid || !container) return;
+
+      const maxTilt = 15;
+
+      function handleMove(e) {
+        const rect = container.getBoundingClientRect();
+        let x, y;
+        if (e.touches) {
+          x = e.touches[0].clientX;
+          y = e.touches[0].clientY;
+        } else {
+          x = e.clientX;
+          y = e.clientY;
+        }
+
+        const px = (x - rect.left) / rect.width;
+        const py = (y - rect.top) / rect.height;
+
+        const tiltX = (py - 0.5) * maxTilt * 2;
+        const tiltY = (px - 0.5) * maxTilt * -2;
+
+        gsap.to(polaroid, {rotationX: tiltX, rotationY: tiltY, duration: 0.3, ease: "power3.out"});
+      }
+
+      function resetTilt() {
+        gsap.to(polaroid, {rotationX: 0, rotationY: 0, duration: 0.7, ease: "power3.out"});
+      }
+
+      container.addEventListener('mousemove', handleMove);
+      container.addEventListener('touchmove', handleMove);
+      container.addEventListener('mouseleave', resetTilt);
+      container.addEventListener('touchend', resetTilt);
+      container.addEventListener('touchcancel', resetTilt);
+    })();
+
+  })();
+
+</script>
+
+</body>
+</html>
